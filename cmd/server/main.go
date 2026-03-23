@@ -1,11 +1,11 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"io"
 	"net"
 	"os"
+
+	"github.com/shddx/unity-tcp/internal/hub"
 )
 
 func main() {
@@ -25,40 +25,6 @@ func main() {
 
 	fmt.Printf("Listening on %s\n", listener.Addr())
 
-	for {
-		conn, err := listener.Accept()
-		if err != nil {
-			fmt.Println("Failed to accept connection")
-			continue
-		}
-		go handleConnection(conn)
-	}
-}
-
-func handleConnection(conn net.Conn) {
-	defer conn.Close()
-
-	reader := bufio.NewReader(conn)
-
-	for {
-		bytes, err := reader.ReadBytes(byte('\n'))
-
-		if err != nil {
-			if err != io.EOF {
-				fmt.Println("Failed to read data")
-			}
-			return
-		}
-		fmt.Printf("request: %s", bytes)
-
-		line := fmt.Sprintf("Echo: %s", bytes)
-		fmt.Printf("response: %s", line)
-
-		_, err = conn.Write([]byte(line))
-		if err != nil {
-			fmt.Println("Failed to write data, err:", err)
-			return
-		}
-	}
-
+	hub := hub.NewHub(listener)
+	hub.Run()
 }
