@@ -11,7 +11,7 @@ import (
 func main() {
 
 	if len(os.Args) < 2 {
-		fmt.Println("Usage: go run main go <port>")
+		fmt.Println("Usage: go run ./cmd/server <port>")
 		os.Exit(1)
 	}
 
