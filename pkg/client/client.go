@@ -5,7 +5,7 @@ import (
 	"io"
 	"net"
 
-	"github.com/shddx/unity-tcp/pkg/proto"
+	"github.com/shddx/go-tcp-relay/pkg/proto"
 )
 
 type Client struct {

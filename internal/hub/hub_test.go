@@ -5,8 +5,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/shddx/unity-tcp/pkg/client"
-	"github.com/shddx/unity-tcp/pkg/proto"
+	"github.com/shddx/go-tcp-relay/pkg/client"
+	"github.com/shddx/go-tcp-relay/pkg/proto"
 )
 
 func TestIdentityMessage(t *testing.T) {

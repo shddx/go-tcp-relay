@@ -5,7 +5,7 @@ import (
 	"net"
 	"os"
 
-	"github.com/shddx/unity-tcp/internal/hub"
+	"github.com/shddx/go-tcp-relay/internal/hub"
 )
 
 func main() {

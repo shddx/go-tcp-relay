@@ -11,7 +11,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/shddx/unity-tcp/pkg/proto"
+	"github.com/shddx/go-tcp-relay/pkg/proto"
 )
 
 type Hub struct {
