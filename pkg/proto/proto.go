@@ -6,5 +6,5 @@ const (
 	MsgRelay    byte = 0x03
 
 	MaxMessageSize uint32 = 1024 * 1024
-	MaxIdsAmount uint8  = 255
+	MaxIdsAmount   uint8  = 255
 )

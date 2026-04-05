@@ -153,10 +153,9 @@ func (h *Hub) handleListMessage(id uint64, conn io.Writer) error {
 	size := len(h.connections)
 	buf := make([]byte, 8*size)
 
-	i := 1
-
 	binary.BigEndian.PutUint64(buf, uint64(size-1))
 
+	i := 1
 	for key := range h.connections {
 		if key != id {
 			binary.BigEndian.PutUint64(buf[i*8:], key)
@@ -176,7 +175,7 @@ func handleIdentityMessage(id uint64, conn io.Writer) error {
 	binary.BigEndian.PutUint64(buf, id)
 	_, err := conn.Write(buf)
 	if err != nil {
-		return errors.New("Error while writing a response")
+		return fmt.Errorf("Error while writing a response: %w", err)
 	}
 	return nil
 }

@@ -98,7 +98,7 @@ func TestRelayMessageTooBig(t *testing.T) {
 	addr := createHub(t)
 	client := connect(addr, t)
 
-	msg := make([]byte, 1024 * 1024 + 1)
+	msg := make([]byte, 1024*1024+1)
 
 	client.RelayMessage([]uint64{mustGetIdentity(t, client)}, msg)
 
